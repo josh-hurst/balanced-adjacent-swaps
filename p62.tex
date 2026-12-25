@@ -1,0 +1,604 @@
+% Build with a current LaTeX distribution. No external figures or BibTeX step.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.10in,right=1.10in,top=0.99in,bottom=1.00in,
+            headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{sea}{HTML}{00666B}
+\definecolor{mute}{HTML}{425D6D}
+\definecolor{rulegray}{HTML}{B9CBCD}
+\definecolor{pale}{HTML}{EFF5F5}
+\definecolor{accent}{HTML}{9C4627}
+\hypersetup{pdftitle={Exact balance on the permutahedron},
+ pdfsubject={Cyclic listings by ordinary adjacent transpositions. Preprint.},
+ pdfauthor={Josh Hurst (project director)},linkcolor=sea,citecolor=sea,urlcolor=sea}
+\urlstyle{same}
+\setlength{\parindent}{1.12em}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\fboxsep}{7pt}
+\renewcommand{\arraystretch}{1.15}
+\raggedbottom
+\makeatletter
+\def\ps@articlehead{%
+ \def\@oddhead{\footnotesize\sffamily\color{mute}%
+   \textbf{PERMUTATION GRAY CODES}\hfil Exact balance on the permutahedron}%
+ \def\@oddfoot{\footnotesize\sffamily\color{mute}%
+   Preprint v1\quad\textcolor{rulegray}{/}\quad 25 December 2026\hfil
+   \textcolor{ink}{\textbf{\thepage}}}%
+ \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.2ex plus -0.2ex minus -0.1ex}%
+ {1ex}{\color{ink}\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.8ex plus -0.2ex minus -0.1ex}%
+ {0.6ex}{\color{sea}\large\bfseries}}
+\makeatother
+\pagestyle{articlehead}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textcolor{sea}{\textbf{#1.}}\enspace}
+\newcommand{\word}[1]{\texttt{#1}}
+\newcommand{\panel}[1]{\par\smallskip\noindent
+  \colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\smallskip}
+\newcommand{\cert}[1]{\panel{\centering\small\ttfamily #1}}
+\newcommand{\thinrule}{\par\noindent{\color{rulegray}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\chg}{D}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\phantomsection\pdfbookmark[1]{Exact balance on the permutahedron}{title}
+\noindent{\color{sea}\sffamily\bfseries PREPRINT\quad / \quad Project directed by Josh Hurst}\par
+\vspace{8pt}
+\noindent{\color{ink}\LARGE\bfseries Exact balance on the permutahedron\par}
+\vspace{4pt}
+\noindent{\large Cyclic Gray codes by ordinary adjacent transpositions}\par
+\thinrule
+\noindent\textbf{Abstract.}
+We construct a cyclic listing of all permutations of $n$ symbols in which
+each adjacent position swap is used equally often, for every $n\ge2$
+except $4$. Two insertion sweeps divide the listing into blocks. Each block
+has a fixed color count vector apart from its exit. For $n\ge8$, we correct
+two blocks with the same exit at a time, using paths on three rows that
+preserve both endpoints. The proof includes finite certificates and a
+direct obstruction at four symbols, where the maximum common multiplicity
+on a simple cycle is six.
+
+\section{The question and the result}
+Write $S_n$ in one-line notation with symbols $1,\ldots,n$. Number the
+positions from $0$ to $n-1$. A move of \emph{color} $i$ exchanges positions
+$i$ and $i+1$, for $0\le i\le n-2$. These are the edges of the
+permutahedron $\Pi_n$. A cyclic listing visits each permutation once and
+uses an allowed move from the last permutation back to the first.
+\begin{theorem}\label{thm:main}
+For $n\ge2$ there is a cyclic listing using each color exactly
+\[
+                   T_n=\frac{n!}{n-1}=n(n-2)!
+\]
+times if and only if $n\ne4$. At $n=2$ the single edge is traversed twice.
+\end{theorem}
+\noindent
+For $n\ge3$ this is a balanced Hamilton cycle. An open list would have
+$n!-1$ moves, which is not divisible by $n-1$. At one symbol the set of
+colors is empty and the numerical target is undefined.
+
+\lead{Which swaps count}
+In one-based group notation let $s_i=(i+1\ \ i+2)$. Inversion takes
+$w s_i$ to $s_iw^{-1}$. It therefore identifies our colored graph with
+the one that exchanges the \emph{values} $i+1,i+2$ wherever they occur.
+Counting the unordered pairs of symbols that cross in the original
+listing is a different statistic. In a balanced cycle each end column
+changes $T_n$ times, each interior column $2T_n$ times. Equal generator
+counts thus differ from the single-track condition of~\cite[Q6]{GMM},
+which requires columns to be cyclic shifts of one another. See also~\cite{H}.
+
+\lead{Earlier results}
+The adjacent-swap question appears in M\"utze's February 2022
+preprint~\cite[p.~32, P31 paragraph]{M1}, in Gregor, Merino and
+M\"utze~\cite[Q7]{GMM}, and as P62 in the revised survey~\cite{M}.
+A circular generator set adds the
+first--last swap and targets $(n-1)!$ per color for $n\ge3$. Its odd and
+even cases are treated in \cite[Thm.~5.7]{GMM} and \cite[Thm.~3]{LT}.
+M\"utze also credits a 2024 unpublished manuscript of Tiemens for the
+even circular case~\cite[p.~42]{M}. The full transposition set in
+\cite[Thm.~2]{LT} has $\binom n2$ colors.
+For $\Pi_n$ itself, \cite[Thm.~4]{LT} gives two uses per color for $n\ge5$
+and three for odd $n\ge3$. Section~\ref{sec:finish} addresses the maximum
+asked about in \cite[\S5.2]{LT}.
+
+\medskip
+\noindent{\small\color{mute}Gemini Neon found the construction. An OpenAI model
+developed the shorter proof. Section~\ref{sec:credit} describes the contributions.}
+
+\newpage
+\section{Short certificates and the exception}\label{sec:small}
+A digit string specifies successive colors starting at the identity.
+Vertices are recorded immediately before their outgoing moves. The strings
+\word{00} and \word{010101} settle $n=2,3$. The outcomes for $4$ and $5$
+are recorded in \cite[\S5.1, P62]{M}. We give direct proofs.
+
+\subsection{The six squares at four symbols}
+Group permutations by the unordered set of their first two entries. Each
+class is a square under colors $0,2$. The middle swap, of color $1$, joins
+different squares. At $ab\mid cd$ it leads to the square indexed by
+$\{a,c\}$. The four vertices in one square therefore lead to four
+different squares, all except that square and its complement.
+Opposite vertices $ab\mid cd$ and $ba\mid dc$ lead to complementary
+squares. Conversely, complementary destinations require opposite vertices.
+
+In a Hamilton cycle, the cut of any square has a positive even number
+of used edges, hence two or four. If there are two, the cycle uses three
+internal edges of the square. They form a spanning path with adjacent
+endpoints. A square with two used exits therefore cannot lead to
+complementary squares.
+
+Suppose there were eight middle swaps. Their sixteen ends would give two
+squares with four exits and four with two. Choose a square $A$ with four exits.
+Its complement has at least two distinct neighbors via used exits, none
+equal to $A$. At most one of those neighbors has four exits. Thus some
+neighbor $B$ has two. But $A$ uses every available middle edge, including
+the one to $B$. Now $B$ leads to $A$ and its complement, a contradiction.
+
+\lead{The largest equal count}
+Every transposition reverses permutation parity, so a cycle has even
+length. With $r$ uses of each color, $3r\le24$ and $r$ is even. The
+obstruction rules out $r=8$. The word \word{010102010212120212} gives
+$r=6$ and returns to \word{1234} after the following distinct vertices.
+\cert{1234 2134 2314 3214 3124 1324 1342 3142 3412\\
+4312 4321 4231 4213 4123 4132 1432 1423 1243}
+
+\subsection{A fivefold word at five symbols}
+Repeat \word{010210123023202313031213} five times. Each copy contains
+six of each color. One copy sends \word{12345} to \word{51234}, subtracting
+one modulo five from every symbol. Relabeling commutes with position swaps.
+Subtract the first symbol of each pre-swap vertex modulo five and drop
+the leading zero. Two vertices give the same four digits exactly when
+one is a uniform translation of the other's symbols modulo five. The
+first copy gives
+\cert{1234 4123 1423 4312 4132 1432 4321 3421\\
+3241 3214 2431 2341 2314 2134 3412 3142\\
+3124 1324 1342 4231 4213 2413 2143 1243}
+\noindent
+These are 24 distinct orbit representatives. The five copies visit all
+120 words and close. For example, the pairs of symbols $\{1,2\}$ and
+$\{1,3\}$ cross eight and sixteen times, though each position color occurs
+30 times.
+
+\newpage
+\section{Two insertions isolate the discrepancy}\label{sec:blocks}
+For the remainder take $n\ge6$. Define an \emph{unmodified} family
+$C_m$ from the seed $C_4$ with swap word $(\word{010121012121})^2$.
+Its first twelve vertices are
+\cert{1234 2134 2314 3214 3124 3142\\
+3412 4312 4132 4123 4213 4231}
+\noindent
+The next vertex is \word{4321}. Replacing $x$ by $5-x$ in these twelve
+words gives the twelve remaining words, followed by a return to the
+identity. We require no balance from the seed.
+
+\lead{Alternating insertion}
+For $m>4$ apply the Steinhaus--Johnson--Trotter sweep
+\cite{T,J,M}. In the $k$th word of $C_{m-1}$, counting from zero, insert
+$m$ at all positions in decreasing order for even $k$, increasing order
+for odd $k$. If the old outgoing color was $s$, use $s+1$ after a
+decreasing sweep and $s$ after an increasing one. Deletion of $m$ proves
+coverage without repetition. At each join the new symbol stays at the
+same extreme. This includes closure since $(m-1)!$ is even.
+
+The swap word of each $C_m$ consists of \emph{two identical halves of even
+length}. This holds for the seed. Two letters a half-word apart have the
+same index parity and expand identically. The half-length is multiplied
+by $m$ at each lift.
+
+\lead{Coordinates}
+Put $F=(n-2)!$, $H=F/2$. For $0\le k<F$ let $s(k)$ be the outgoing
+color of word $k$ in $C_{n-2}$. Two more insertions give one block of
+$n(n-1)$ vertices for each such word. A vertex $(j,c)$ inserts $n-1$ at
+$j\in\{0,\ldots,n-2\}$ and then $n$ at $c\in\{0,\ldots,n-1\}$.
+Thus $j$ is read after deleting $n$.
+
+In increasing order of $j$, row $j$ runs from $c=0$ to $n-1$ for even
+$j+n$ and in reverse otherwise. Odd $k$ uses this path and even $k$ its
+reverse. Indeed the row numbers in $C_{n-1}$ are $k(n-1)+j$ for odd $k$
+and $k(n-1)+n-2-j$ for even $k$, of opposite parities for fixed $j$.
+More explicitly, the increasing-row traversal has endpoints
+\[
+ (0,c_0)\quad\text{and}\quad(n-2,n-1),\qquad
+ c_0=\begin{cases}0& n\text{ even},\\ n-1& n\text{ odd}.\end{cases}
+\]
+At its end both new symbols are on the right. At its start one is on
+the left for odd $n$, both for even $n$. Thus the exit color and its
+repetition a half-cycle later are
+\begin{equation}\label{eq:exit}
+ t(k)=\begin{cases}s(k)& k\text{ odd},\\
+ s(k)+2-(n\bmod 2)& k\text{ even}.\end{cases}
+ \qquad t(k+H)=t(k)\quad(0\le k<H).
+\end{equation}
+Write $e_i$ for the color unit vectors and $\one$ for the
+all-ones vector of length $n-1$. Set
+\[
+ p=(n-1)\bmod 2,\qquad A=\sum_{i=p}^{n-3}(-1)^{i-p}e_i .
+\]
+\begin{lemma}\label{lem:count}
+A block with exit $t$, including that exit, has counts $n\,\one-A+e_t$.
+\end{lemma}
+\begin{proof}
+Horizontals give $(n-1)\one$. The connector from row $j$ to $j+1$
+uses color $j+1$ at $c=0$ if $j\equiv p\pmod2$, and $j$ at $c=n-1$
+otherwise. For $0\le j\le n-3$, this skips $p,p+2,\ldots,n-3$, doubles
+the intervening colors and uses each outside color once. This adds
+$\one-A$. Count the exit also in the final block.
+\end{proof}
+
+\newpage
+\section{A path replacement on three rows}\label{sec:switch}
+Work in increasing-row coordinates. A switch $(g,a,b)$ acts on rows
+$g,g+1,g+2$. Its allowed parameters are
+\begin{equation}\label{eq:cuts}
+\begin{gathered}
+ 0\le g\le n-4,\qquad 0\le a,b\le n-2,\qquad
+ a\notin\{g+1,g+2\},\quad b\notin\{g,g+1\},\\
+ a<b\ \text{if }g\equiv p\pmod 2,\qquad a>b\ \text{otherwise}.
+\end{gathered}
+\end{equation}
+At cut $b$ remove the horizontal edge between columns $b$ and $b+1$
+in each of the first two rows. Add vertical edges between the rows at
+both columns. Do the same at cut $a$ in the last two rows.
+
+% The illustration is the actual (4,2,7) prescription at n=11, in forward coordinates.
+\newcommand{\gridnodes}{%
+  \color{ink}\multiput(0,0)(0,19){3}{\multiput(0,0)(15,0){11}{\circle*{3.4}}}%
+  \color{accent}\put(150,38){\circle*{5}}\put(0,0){\circle*{5}}}
+\newcommand{\linksoutside}{%
+  \color{mute}\linethickness{0.9pt}
+  \put(0,19){\line(0,1){19}}\put(150,0){\line(0,1){19}}}
+\newcommand{\plotlabels}{%
+ \color{mute}\put(-8,38){\makebox(0,0)[r]{\scriptsize 4}}
+ \put(-8,19){\makebox(0,0)[r]{\scriptsize 5}}
+ \put(-8,0){\makebox(0,0)[r]{\scriptsize 6}}%
+ \put(0,-10){\makebox(0,0){\scriptsize 0}}
+ \put(30,-10){\makebox(0,0){\scriptsize 2}}
+ \put(45,-10){\makebox(0,0){\scriptsize 3}}
+ \put(105,-10){\makebox(0,0){\scriptsize 7}}
+ \put(120,-10){\makebox(0,0){\scriptsize 8}}
+ \put(150,-10){\makebox(0,0){\scriptsize 10}}}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(393,78)
+\put(98,70){\makebox(0,0){\footnotesize\sffamily\bfseries Original sweeps}}
+\put(300,70){\makebox(0,0){\footnotesize\sffamily\bfseries After the switch}}
+\put(24,18){\begin{picture}(150,38)
+ \linksoutside
+ \multiput(0,0)(0,19){3}{\line(1,0){150}}
+ \color{accent}\linethickness{2.2pt}
+ \multiput(30,0)(0,19){2}{\line(1,0){15}}
+ \multiput(105,19)(0,19){2}{\line(1,0){15}}
+ \gridnodes\plotlabels
+\end{picture}}
+\put(226,18){\begin{picture}(150,38)
+ \linksoutside
+ \put(0,38){\line(1,0){105}}\put(120,38){\line(1,0){30}}
+ \put(0,19){\line(1,0){30}}\put(45,19){\line(1,0){60}}
+ \put(120,19){\line(1,0){30}}
+ \put(0,0){\line(1,0){30}}\put(45,0){\line(1,0){105}}
+ \color{sea}\linethickness{2.2pt}
+ \multiput(30,0)(15,0){2}{\line(0,1){19}}
+ \multiput(105,19)(15,0){2}{\line(0,1){19}}
+ \gridnodes\plotlabels
+\end{picture}}
+\end{picture}
+\end{center}
+\vspace{-5pt}
+\noindent{\small\textbf{Figure 1.} Switch $(4,2,7)$ at $n=11$.
+Four horizontal edges at cuts 2 and 7 are replaced by four vertical
+edges. The marked endpoints stay fixed. The left labels are row
+indices and the lower labels are selected columns. The change in counts
+is $2(e_4+e_6-e_2-e_7)$.}\par
+
+\begin{lemma}\label{lem:switch}
+The replacement is one path on the same vertices with the original
+endpoints. Its count change is $2\chg(g,a,b)$, where
+\[
+\chg(g,a,b)=e_u+e_v-e_a-e_b,\quad
+ u=\begin{cases}g+1&b<g,\\g&b\ge g+2,\end{cases}\quad
+ v=\begin{cases}g+2&a\le g,\\g+1&a\ge g+3.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Before inserting $n$, rows $j,j+1$ differ by color $j$. Insertion at
+$c=j+1$ separates the entries. Else the rung is legal, of color $j+1$
+for $c\le j$ and $j$ for $c\ge j+2$. The exclusions in \eqref{eq:cuts}
+keep each pair on one allowed side. For $a<b$ the old connectors at $0$
+and $n-1$ remain distinct from the added rungs because $b>0$ and
+$a<n-2$. For $a>b$ the connectors are interchanged and $b<n-2$, $a>0$
+suffice. The four removed edges are distinct. This proves the count change.
+
+For connectivity put $L=n-1$ and call the three rows $0,1,2$ locally.
+Write $r[x,y]$ for all vertices from column $x$ to $y$ in row $r$, in
+that order, including both ends. For $a<b$ follow
+\[
+\begin{aligned}
+ &0[L,b+1],\ 1[b+1,L],\ 2[L,a+1],\ 1[a+1,b],\\
+ &0[b,0],\ 1[0,a],\ 2[a,0].
+\end{aligned}
+\]
+The joins are vertical and these intervals partition each row, including
+any singleton intervals. For $a>b$ reflect the column order, $c\mapsto L-c$.
+The cuts become $L-1-a<L-1-b$. This proves connectivity by the same
+traversal. We use reflection only for the pattern of edges, having proved
+legality in the original coordinates.
+\end{proof}
+\noindent
+Disjoint row triples may be changed simultaneously. All external links
+survive, including between consecutive triples and at closure. Reversing
+a block preserves the same undirected edges.
+
+\newpage
+\section{Balancing two blocks at a time}\label{sec:uniform}
+For $n\ge8$, pair block $k$ with block $k+H$ for $0\le k<H$. Their exit
+color $t$ is the same by \eqref{eq:exit}. Lemmas~\ref{lem:count}
+and~\ref{lem:switch} reduce the entire problem to one vector identity.
+\panel{For each pair choose switches on disjoint row triples within each
+block so that
+\[
+                   \sum_{\text{both blocks}} \chg(g,a,b)= A-e_t .
+\]
+The combined count is then $2(n\,\one-A+e_t)+2(A-e_t)=2n\,\one$.
+No change in one pair depends on which switches are used in another.}
+\subsection{A uniform rule for \texorpdfstring{$n\ge11$}{n at least 11}}
+Shift the indices by $p$. Write $q=n-3-p$, $z=t-p$ and $E_i=e_{p+i}$.
+Then $q$ is even, $q\ge8$, $-p\le z\le q+1$ and
+$A=E_0-E_1+\cdots-E_{q-1}+E_q$. A shifted triple $(g,a,b)$ means
+\emph{add $p$ to all three entries} before applying the switch.
+
+Use a triple in the first block when $g\equiv0\pmod4$ and in the second
+when $g\equiv2\pmod4$. Put $x=\min(4,z)$ and $y=\max(4,z)$.
+\begin{center}
+\begin{tabular}{@{}ccc@{\qquad}l@{}}
+\toprule
+$g$ & $a$ & $b$ & Half the change in color counts\\
+\midrule
+$0$ & $3$ & $q-1$ & $E_0+E_1-E_3-E_{q-1}$\\
+$q-2$ & $1$ & $5$ & $E_{q-1}+E_q-E_1-E_5$\\
+$2$ & $1$ & $y$ & $E_2+E_4-E_1-E_y$\\
+$4$ & $x$ & $7$ & $E_4+E_6-E_x-E_7$\\
+$6,8,\ldots,q-4$ & $g$ & $g+3$ & $E_{g+2}-E_{g+3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last line is empty at $q=8$. The starts are all even numbers from
+$0$ to $q-2$, each once. Those in one block differ by at least four. At
+$g=0$ both cuts are at least $3$, at $g=q-2$ both are at most $q-3$,
+and elsewhere $a\le g$ and $b\ge g+2$. The bounds and strict order hold
+even for the extreme allowed exits.
+
+The first two changes in the last column sum to $E_0+E_q-E_3-E_5$.
+Since $E_x+E_y=E_4+E_z$, the next two sum to
+$E_2+E_4+E_6-E_1-E_7-E_z$. The last line supplies the remaining
+alternating pairs from $E_8-E_9$ through $E_{q-2}-E_{q-1}$ when present.
+This gives $A-E_z=A-e_t$, as required.
+
+\lead{Example}
+For $n=11$, block 5 and block $5+9!/2=181445$ have exit 2.
+The first nine-symbol sweep starts $7,6,5,4,3,2$, so $s(5)=2$.
+The two prescriptions are
+\[
+ \{(0,3,7),(4,2,7)\}\qquad\text{and}\qquad\{(2,1,4),(6,1,5)\}.
+\]
+Each original block has counts $(10,12,11,12,10,12,10,12,10,11)$.
+After the four switches, including the one drawn in Figure~1, the
+individual count vectors are
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{Color} & 0&1&2&3&4&5&6&7&8&9\\ \hline
+\text{First} & 12&14&9&10&12&12&12&8&10&11\\
+\text{Second} & 10&8&13&12&10&10&10&14&12&11
+\end{array}
+\]
+Each column sums to 22, although neither block is balanced on its own.
+
+\newpage
+\section{Certificates for the remaining pairs}\label{sec:paired}
+The same pair identity covers the three smaller orders $8,9,10$ with
+the following short tables. Each entry lists all switches in a block.
+An empty entry leaves the block unchanged.
+
+\subsection{Nine and ten symbols}
+Keep the \emph{shifted} coordinates of Section~\ref{sec:uniform}.
+Now $q=6$. In the last row put $x=\min(5,z)$ and $y=\max(5,z)$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Exit & First block & Second block\\
+\midrule
+$z\le0$ & $(0,z,2)$ & $(2,1,7),\ (5,5,3)$\\
+$z=1$ & $(0,3,4),\ (3,7,1)$ & $(2,1,4),\ (5,5,1)$\\
+$z\ge2$ & $(0,3,y)$ & $(2,1,7),\ (5,x,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The only possible negative cut is $z=-1$ at $n=10$ and becomes zero
+after shifting back. Every pair of simultaneous starts differs by three.
+The odd shifted starts satisfy $a>b$, with $b<g$ and either $a\le g$
+or $a\ge g+3$. At the even starts $a<b$ and the exclusions
+in \eqref{eq:cuts} hold.
+
+\lead{Checking the sums}
+In table order, the following expressions are the sums of the
+half-changes given by Lemma~\ref{lem:switch}.
+\begin{align*}
+ z\le0:\quad
+   &(E_0-E_z)+(E_2+E_4-E_1-E_7)\\
+   &\qquad +(E_6+E_7-E_5-E_3),\\[2pt]
+ z=1:\quad
+   &(E_0+E_1-E_3-E_4)+(2E_4-E_7-E_1)\\
+   &\qquad +(E_2-E_1)+(E_6+E_7-E_5-E_1),\\[2pt]
+ z\ge2:\quad
+   &(E_0+E_1-E_3-E_y)+(E_2+E_4-E_1-E_7)\\
+   &\qquad +(E_6+E_7-E_x-E_1).
+\end{align*}
+In the last case $E_x+E_y=E_5+E_z$. All three sums are
+$E_0-E_1+E_2-E_3+E_4-E_5+E_6-E_z=A-e_t$.
+
+\subsection{Eight symbols}
+Return to \emph{actual indices} from here on. In particular the exit is
+$t$ and $A=e_1+e_3+e_5-e_2-e_4$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Exit & First block & Second block\\
+\midrule
+$t\le1$ & $(1,t,6),\ (4,4,2)$ & $\varnothing$\\
+$2\le t\le4$ & $(0,4,2)$ & $(1,0,6),\ (4,t,1)$\\
+$t\ge5$ & $(0,4,2),\ (3,0,t)$ & $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each simultaneous pair again has starts three apart and satisfies
+\eqref{eq:cuts}. In the first row the half-changes are
+$e_1+e_3-e_t-e_6$ and $e_5+e_6-e_4-e_2$. In each remaining row the
+first half-change is $e_0+e_1-e_4-e_2$. The other switches give
+$e_3+e_5-e_0-e_t$, by cancellation of $e_1,e_6$ in the middle row and
+directly in the last. All sums equal $A-e_t$.
+
+Thus for every $n\ge8$ each of the $H$ pairs uses every color $2n$
+times. This yields $2nH=n(n-2)!$ occurrences per color.
+
+\newpage
+\section{Six and seven symbols}\label{sec:finite}
+At the two smallest orders with two insertions we balance all blocks
+together. Let $h_i$ count color $i$ among exits of the \emph{first half}
+of the blocks. By \eqref{eq:exit} the full exit vector is $2h$.
+Lemma~\ref{lem:count} gives total counts $Fn\,\one-FA+2h$ before the
+switches. The required sum of half-changes is therefore $HA-h$.
+
+\lead{Obtaining the two exit vectors}
+At $n=6$, count the even- and odd-indexed swaps in the first half of
+$C_4$. Their respective vectors are $(3,0,3)$ and $(0,6,0)$. At $n=7$
+the first half of $C_5$ has vectors $(0,15,0,15)$ and $(12,6,12,0)$.
+Indeed each of the twelve length-five expansions contributes once at
+each odd color in even time and once at each even color in odd time
+during its sweep. The appended steps shift the previous even-time colors
+by one and leave the odd-time colors unchanged. Applying \eqref{eq:exit}
+to these vectors gives
+\begin{center}
+\begin{tabular}{@{}r r l l@{}}
+\toprule
+$n$ & $H$ & $h$ & $HA-h$\\
+\midrule
+6 & 12 & $(0,6,3,0,3)$ & $(0,6,-15,12,-3)$\\
+7 & 60 & $(12,6,27,0,15,0)$ & $(48,-66,33,-60,45,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Placing the switches}
+Use the following half-open ranges of block indices $k$ among \emph{all}
+$F$ blocks, starting at zero. Apply every row whose range contains $k$.
+All listed cuts satisfy \eqref{eq:cuts}.
+\begin{center}
+\begin{tabular}{@{}r l c r l@{}}
+\toprule
+$n$ & Blocks & $(g,a,b)$ & Uses & Half-change per use\\
+\midrule
+6 & $[0,9)$ & $(0,4,2)$ & 9 & $e_0+e_1-e_4-e_2$\\
+6 & $[9,12)$ & $(1,1,4)$ & 3 & $e_3-e_4$\\
+6 & $[12,15)$ & $(2,1,0)$ & 3 & $e_3+e_4-e_1-e_0$\\
+6 & $[15,21)$ & $(2,2,0)$ & 6 & $e_3+e_4-e_2-e_0$\\
+\midrule
+7 & $[0,45)$ & $(0,3,5)$ & 45 & $e_0+e_1-e_3-e_5$\\
+7 & $[45,48)$ & $(0,4,5)$ & 3 & $e_0+e_1-e_4-e_5$\\
+7 & $[0,15)$ & $(3,3,1)$ & 15 & $e_4+e_5-e_3-e_1$\\
+7 & $[15,48)$ & $(3,2,1)$ & 33 & $e_4+e_5-e_2-e_1$\\
+7 & $[48,114)$ & $(2,1,4)$ & 66 & $e_2-e_1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ranges fit within $24$ and $120$ blocks. Simultaneous switches
+have starts 0 and 3, so their row triples are disjoint. Weighting the last
+column by the number of uses gives the two vectors $HA-h$ above. This
+proves Theorem~\ref{thm:main} in the remaining cases. \hfill$\square$
+
+\subsection{Maximum common multiplicity}\label{sec:finish}
+An $r$-rainbow cycle uses each admissible transposition $r$ times.
+For $n\ge3$ a simple cycle in $\Pi_n$ has length $(n-1)r\le n!$ if it is
+$r$-rainbow. Theorem~\ref{thm:main} attains the bound except at $4$,
+where Section~\ref{sec:small} gives the obstruction and a witness. Hence
+\[
+ r_{\max}(4)=6,\qquad
+ r_{\max}(n)=n(n-2)!\quad (n\ge3,\ n\ne4).
+\]
+This determines the maximum without classifying the smaller multiplicities.
+
+\newpage
+\section{Generation and direct access}\label{sec:access}
+For $n\ge6$ stream $C_{n-2}$ and use \eqref{eq:exit} to select each
+block's switches. The companion derives internal colors from consecutive
+permutations and appends the exit from the formula. A separate check
+walks the edited graph. The small words are literal.
+
+\lead{Access by index}
+Write an index modulo $n!$ as $kB+r$ with $B=n(n-1)$ and $0\le r<B$.
+To recover word $k$ and its outgoing swap in $C_{n-2}$, apply the
+following division rule at each unmodified level $m>4$. Divide that
+level's index by $m$ with quotient $d$ and remainder $b$. Insert $m$
+in word $d$ of the smaller cycle at $j=b$ for odd $d$, or $j=m-1-b$
+for even $d$. If $b<m-1$ the outgoing color is respectively $j$ or
+$j-1$. Otherwise take the smaller outgoing color, adding one for even
+$d$. Stop the descent at the displayed seed and reconstruct upwards.
+
+Use offset $r$ for odd $k$ and $B-1-r$ for even $k$. A changed triple
+still occupies its old $3n$ offsets. The seven intervals in
+Lemma~\ref{lem:switch} locate the vertex, reflecting columns for reversed
+cuts. Elsewhere divide the offset by $n$ and follow the ordinary sweep.
+The two insertions then give the desired permutation directly.
+
+\section{Provenance and use of AI}\label{sec:credit}
+Gemini Neon generated the original classification and construction in
+this project, including the seed, iterated insertion, three-row replacement,
+small certificates and global matching argument. Its tables realize both
+cut orders and include all five local paths used here at $n=7$.
+
+Building on that argument, an OpenAI language model developed the shorter
+proof by pairing blocks with equal exits for $n\ge8$. It treated both cut
+orders in general, derived the six-square proof and direct lookup, and
+produced the draft and companion code. A separate session of the same model
+reviewed an earlier version. Josh Hurst directed the project. GPT-6.3
+Astra prepared the preprint. There has been no external peer review.
+
+A separate, unpublished argument from this project considers swaps along
+the edges of a connected graph. The adjacent case corresponds to a path.
+The proof here is self-contained and does not rely on that argument.
+
+\begingroup
+\small
+\begin{thebibliography}{GMM}\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem[GMM]{GMM} P. Gregor, A. Merino and T. M\"utze.
+The Hamilton compression of highly symmetric graphs.
+\emph{Ann. Comb.} \textbf{28} (2024), 379--437.
+\doi{10.1007/s00026-023-00674-y}. See also \ax{2205.08126v1}, p.~40.
+\bibitem[H]{H} Z. He. A boundary obstruction to single-track
+adjacent-transposition cycles. \href{https://worldresearchstate.com/research/papers/WRS-P000409/v/1/}{WRS-P000409-v1},
+preprint, 30 November 2026.
+\bibitem[J]{J} S. M. Johnson. Generation of permutations by adjacent
+transposition. \emph{Math. Comp.} \textbf{17} (1963), 282--285.
+\doi{10.1090/S0025-5718-1963-0159764-2}.
+\bibitem[LT]{LT} R. Lauff and L. Tiemens. Balanced Gray codes for
+permutations and rainbow cycles for associahedra.
+\ax{2507.19293v2}, 17 September 2026. See especially \S5.2.
+\bibitem[M1]{M1} T. M\"utze. Combinatorial Gray codes---an updated survey.
+\ax{2202.01280v1}, 2 February 2022, \S5.1.
+\bibitem[M]{M} T. M\"utze. Combinatorial Gray codes---an updated survey.
+\emph{Electron. J. Combin.} DS26, second edition, 20 September 2024.
+\doi{10.37236/11023}. See \S5.1, Fig.~9(j) and P62.
+\bibitem[T]{T} H. F. Trotter. Algorithm 115: Perm.
+\emph{Commun. ACM} \textbf{5} (1962), 434--435.
+\doi{10.1145/368637.368660}.
+\end{thebibliography}
+\endgroup
+\end{document}
